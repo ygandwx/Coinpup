@@ -17,7 +17,14 @@ def _ledgers(service, owner, ledger, page_size):
 
 
 def run_reminder_delivery(
-    engine, owner, *, ledger=None, connect=None, sender=CAPTURE_SENDER, page_size=50
+    engine,
+    owner,
+    *,
+    ledger=None,
+    connect=None,
+    sender=CAPTURE_SENDER,
+    page_size=50,
+    scheduled_only=False,
 ):
     if type(page_size) is not int or not 1 <= page_size <= 100:
         raise ValueError("The delivery scan page size must be 1–100.")
@@ -27,7 +34,13 @@ def run_reminder_delivery(
     for ledger_id in _ledgers(service, owner, ledger, page_size):
         ledger_count += 1
         after = None
-        while events := service.candidate_events(owner, ledger_id, after=after, limit=page_size):
+        while events := service.candidate_events(
+            owner,
+            ledger_id,
+            after=after,
+            limit=page_size,
+            scheduled_channel="inbox" if scheduled_only else None,
+        ):
             for event in events:
                 inbox_scanned += 1
                 inbox_delivered += service.deliver(owner, ledger_id, event)
@@ -37,6 +50,7 @@ def run_reminder_delivery(
                 engine,
                 owner,
                 ledger_id,
+                scheduled_only=scheduled_only,
                 sender=sender,
                 connect=connect,
                 page_size=page_size,

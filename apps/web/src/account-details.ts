@@ -26,6 +26,12 @@ export const ACCOUNT_DETAILS = {
     card_last_four: field("card_last_four", "卡号后四位", "Last four card digits"),
     expiry: field("expiry", "有效期", "Expiration date"),
     cardholder: field("cardholder", "持卡人姓名", "Cardholder name"),
+    annual_fee_amount: field("annual_fee_amount", "年费金额", "Annual fee"),
+    annual_fee_asset_id: field("annual_fee_asset_id", "年费币种", "Annual fee currency"),
+    annual_fee_date: field("annual_fee_date", "年费日期", "Annual fee date"),
+    credit_limit_asset_id: field("credit_limit_asset_id", "额度币种", "Limit currency"),
+    card_reminder_locale: field("card_reminder_locale", "卡片提醒语言", "Card reminder language"),
+    card_reminder_email: field("card_reminder_email", "卡片提醒邮箱", "Card reminder email"),
     credit_limit: field("credit_limit", "信用额度", "Credit limit"),
     linked_account_number: field("linked_account_number", "关联账号", "Linked account number"),
     statement_day: field("statement_day", "账单日", "Statement day"),
@@ -64,6 +70,8 @@ const CARD_FIELDS: AccountDetailKey[] = [
     "card_last_four",
     "expiry",
     "cardholder",
+    "card_reminder_email",
+    "card_reminder_locale",
 ];
 
 const TYPE_FIELDS: Record<AccountKind, AccountDetailKey[]> = {
@@ -82,7 +90,17 @@ const TYPE_FIELDS: Record<AccountKind, AccountDetailKey[]> = {
     paypal: ["email", "payment_account_id"],
     wise: ["email", "payment_account_id"],
     stripe: ["email", "payment_account_id"],
-    credit_card: [...CARD_FIELDS, "statement_day", "payment_due_day", "credit_limit", "note"],
+    credit_card: [
+        ...CARD_FIELDS,
+        "statement_day",
+        "payment_due_day",
+        "credit_limit",
+        "credit_limit_asset_id",
+        "annual_fee_amount",
+        "annual_fee_asset_id",
+        "annual_fee_date",
+        "note",
+    ],
     debit_card: [...CARD_FIELDS, "linked_account_number", "note"],
     crypto: ["wallet_network", "wallet_address", "wallet_label", "wallet_storage"],
 };

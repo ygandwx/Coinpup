@@ -20,6 +20,8 @@ import { PendingBusinessCreditController } from "./pending-business-credit";
 import { PendingInvoiceController } from "./pending-invoice";
 import { PendingInvoiceProfiles } from "./pending-invoice-profiles";
 import { PendingInterledger } from "./pending-interledger";
+import { PendingWebsiteRecord } from "./pending-website-record";
+import { PendingWebsiteExpense } from "./pending-website-expense";
 import { PendingPlatformTransfer } from "./pending-platform-transfer";
 import { PendingPrice } from "./pending-price";
 import { PendingBusinessSettlementController } from "./pending-business-settlement";
@@ -333,6 +335,8 @@ export function App() {
     const [invoices] = useState(() => new PendingInvoiceController());
     const [invoiceProfiles] = useState(() => new PendingInvoiceProfiles());
     const [interledger] = useState(() => new PendingInterledger());
+    const [websiteRecords] = useState(() => new PendingWebsiteRecord());
+    const [websiteExpenses] = useState(() => new PendingWebsiteExpense());
     const [platformTransfers] = useState(() => new PendingPlatformTransfer());
     const [prices] = useState(() => new PendingPrice());
     const [reminders] = useState(() => new PendingReminderController());
@@ -376,6 +380,8 @@ export function App() {
                     invoices.setOwner(String(session.user.id));
                     invoiceProfiles.setOwner(String(session.user.id));
                     interledger.setOwner(String(session.user.id));
+                    websiteRecords.setOwner(String(session.user.id));
+                    websiteExpenses.setOwner(String(session.user.id));
                     platformTransfers.setOwner(String(session.user.id));
                     prices.setOwner(String(session.user.id));
                     setAuth({ status: "authenticated", session });
@@ -401,6 +407,8 @@ export function App() {
                     invoices.setOwner(null);
                     invoiceProfiles.setOwner(null);
                     interledger.setOwner(null);
+                    websiteRecords.setOwner(null);
+                    websiteExpenses.setOwner(null);
                     platformTransfers.setOwner(null);
                     prices.setOwner(null);
                     setAuth({ status: "anonymous" });
@@ -430,6 +438,8 @@ export function App() {
         invoices,
         invoiceProfiles,
         interledger,
+        websiteRecords,
+        websiteExpenses,
         platformTransfers,
         prices,
     ]);
@@ -465,6 +475,8 @@ export function App() {
             invoices.setOwner(null, true);
             invoiceProfiles.setOwner(null, true);
             interledger.setOwner(null, true);
+            websiteRecords.setOwner(null, true);
+            websiteExpenses.setOwner(null, true);
             platformTransfers.setOwner(null, true);
             prices.setOwner(null, true);
             setAuth({ status: "anonymous" });
@@ -487,6 +499,8 @@ export function App() {
                 invoices.setOwner(null, true);
                 invoiceProfiles.setOwner(null, true);
                 interledger.setOwner(null, true);
+                websiteRecords.setOwner(null, true);
+                websiteExpenses.setOwner(null, true);
                 platformTransfers.setOwner(null, true);
                 prices.setOwner(null, true);
                 setAuth({ status: "anonymous" });
@@ -549,6 +563,8 @@ export function App() {
                     invoices={invoices}
                     invoiceProfiles={invoiceProfiles}
                     interledger={interledger}
+                    websiteRecords={websiteRecords}
+                    websiteExpenses={websiteExpenses}
                     platformTransfers={platformTransfers}
                     prices={prices}
                     onSessionChanged={(previous, session) => {
@@ -578,6 +594,8 @@ export function App() {
                         invoices.setOwner(null);
                         invoiceProfiles.setOwner(null);
                         interledger.setOwner(null);
+                        websiteRecords.setOwner(null);
+                        websiteExpenses.setOwner(null);
                         platformTransfers.setOwner(null);
                         prices.setOwner(null);
                         setAuth({ status: "anonymous" });
@@ -638,6 +656,8 @@ export function App() {
                                         invoices.setOwner(String(session.user.id));
                                         invoiceProfiles.setOwner(String(session.user.id));
                                         interledger.setOwner(String(session.user.id));
+                                        websiteRecords.setOwner(String(session.user.id));
+                                        websiteExpenses.setOwner(String(session.user.id));
                                         platformTransfers.setOwner(String(session.user.id));
                                         prices.setOwner(String(session.user.id));
                                         setLogoutFailed(false);

@@ -58,6 +58,7 @@ from coinpup_api.ledger.schemas import (
 from coinpup_api.ledger.templates import TEMPLATES, get_templates
 from coinpup_api.models import Administrator
 from coinpup_api.sync.locking import acquire_write_lock
+from coinpup_api.websites.usage import has_active_links, has_tool_history
 
 
 class LedgerError(Exception):
@@ -624,14 +625,20 @@ class LedgerService:
             write_private(row, "crypto_memo", details.memo)
             write_private(row, "crypto_label", details.label)
 
+    def _card_terms(self, session, kind, details, previous, base_asset):
+        from coinpup_api.subscriptions.card_terms import validate_terms
+
+        validate_terms(self, session, kind, details, previous, base_asset)
+
     def create_account(self, owner_id, ledger_id, payload: AccountCreate) -> AccountResponse:
         with self._transaction(
             owner_id, write=True, read_committed=bool(payload.crypto_preset_asset_ids)
         ) as session:
-            self._ledger(session, owner_id, ledger_id, write=True)
+            ledger, _ = self._ledger(session, owner_id, ledger_id, write=True)
             private_fields.verify_storage_key(session)
             details = dict(payload.details)
             _validate_card_details(payload.kind, details, {})
+            self._card_terms(session, payload.kind, details, {}, ledger.base_asset_id)
             _check_custody(payload.kind, payload.custody_mode, ())
             number = _card_number(payload.kind, payload.card_number)
             if number is not None:
@@ -668,7 +675,7 @@ class LedgerService:
         with self._transaction(
             owner_id, write=True, read_committed=bool(payload.crypto_preset_asset_ids)
         ) as session:
-            self._ledger(session, owner_id, ledger_id, write=True)
+            ledger, _ = self._ledger(session, owner_id, ledger_id, write=True)
             account = session.scalar(
                 select(Account).where(
                     Account.id == account_id,
@@ -690,6 +697,16 @@ class LedgerService:
                     "crypto_preset_asset_ids",
                 },
             )
+            if (
+                changes.get("archived")
+                and not account.archived
+                and has_active_links(session, ledger_id, account.id)
+            ):
+                raise LedgerError(
+                    "payment_tool_review_required",
+                    409,
+                    "Review current website bindings and subscriptions before archiving.",
+                )
             kind = changes.get("kind", account.kind)
             custody_mode = changes.get("custody_mode", account.custody_mode)
             if kind != account.kind or custody_mode != account.custody_mode:
@@ -701,7 +718,9 @@ class LedgerService:
                 _check_custody(kind, custody_mode, asset_kinds)
             details = changes.pop("details", None)
             if details is not None:
-                _validate_card_details(kind, details, read_details(account))
+                previous = read_details(account)
+                _validate_card_details(kind, details, previous)
+                self._card_terms(session, kind, details, previous, ledger.base_asset_id)
             if "card_number" in payload.model_fields_set:
                 number = _card_number(kind, payload.card_number)
                 if details is None:
@@ -710,7 +729,18 @@ class LedgerService:
                     # On explicit replacement/clear, remove copies of the old PAN from generic
                     # fields as well. Use the full number here to preserve unrelated identifiers.
                     session.refresh(account, ["card_number_ciphertext"])
-                    details = without_card_copies(details, read_private(account, "card_number"))
+                    old_number = read_private(account, "card_number")
+                    if (
+                        number
+                        and number != old_number
+                        and has_tool_history(session, ledger_id, account.id)
+                    ):
+                        raise LedgerError(
+                            "payment_tool_review_required",
+                            409,
+                            "Create a replacement card and review the affected links.",
+                        )
+                    details = without_card_copies(details, old_number)
                 write_private(account, "card_number", number)
                 if number is not None:
                     details["card_last_four"] = number[-4:]
@@ -720,6 +750,20 @@ class LedgerService:
                 # Replacing general details cannot alter a saved card number's suffix.
                 details["card_last_four"] = account.details["card_last_four"]
             if details is not None:
+                saved_suffix = account.details.get("card_last_four")
+                if (
+                    saved_suffix
+                    and details.get("card_last_four") != saved_suffix
+                    and has_tool_history(session, ledger_id, account.id)
+                ):
+                    if details.get("card_last_four"):
+                        raise LedgerError(
+                            "payment_tool_review_required",
+                            409,
+                            "Create a replacement card and review the affected links.",
+                        )
+                    # Explicit PAN erasure is allowed. Preserve the masked historical identity.
+                    details["card_last_four"] = saved_suffix
                 write_details(account, details)
             asset_ids = changes.pop("asset_ids", None)
             self._register_crypto_presets(

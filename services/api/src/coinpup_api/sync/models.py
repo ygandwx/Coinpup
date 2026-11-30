@@ -56,7 +56,9 @@ class ChangeLog(Base):
             "'business_invoice_profiles', 'business_invoice_reservations', "
             "'business_invoice_completions', 'interledger_settings', 'interledger_groups', "
             "'manual_prices', 'reminder_email_deliveries', 'reminder_email_evidence', "
-            "'quote_observations', 'reminder_inbox_deliveries', 'platform_transfers')",
+            "'quote_observations', 'reminder_inbox_deliveries', 'platform_transfers', "
+            "'websites', 'website_accounts', 'website_bindings', 'payment_tool_changes', "
+            "'expense_plans', 'expense_drafts', 'website_expense_records')",
             name="ck_change_log_entity_type",
         ),
         CheckConstraint(

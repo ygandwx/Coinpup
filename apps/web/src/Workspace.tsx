@@ -1,3 +1,7 @@
+import { WebsiteWorkspace, WebsiteAgenda } from "./WebsiteWorkspace";
+import type { Tab as WebsiteTab } from "./website-ui";
+import type { PendingWebsiteRecord } from "./pending-website-record";
+import type { PendingWebsiteExpense } from "./pending-website-expense";
 import { Dashboard } from "./Dashboard";
 import { LoadingSkeleton } from "./LoadingSkeleton";
 import { InvoiceProfilePanel } from "./InvoiceProfilePanel";
@@ -328,6 +332,8 @@ export function BusinessWorkspace({
     invoiceProfiles,
     interledger,
     platformTransfers,
+    websiteExpenses,
+    websiteRecords,
     prices,
     onUnauthorized,
     onSessionChanged,
@@ -353,6 +359,8 @@ export function BusinessWorkspace({
     invoiceProfiles: PendingInvoiceProfiles;
     interledger: PendingInterledger;
     platformTransfers: PendingPlatformTransfer;
+    websiteExpenses: PendingWebsiteExpense;
+    websiteRecords: PendingWebsiteRecord;
     prices: PendingPrice;
     onUnauthorized: () => void;
     onSessionChanged: (previous: Session, replacement: Session) => void;
@@ -395,6 +403,25 @@ export function BusinessWorkspace({
     const profile = useSyncExternalStore(invoiceProfiles.subscribe, invoiceProfiles.getSnapshot);
     const interledgerState = useSyncExternalStore(interledger.subscribe, interledger.getSnapshot);
     const interledgerLocked = !["idle", "rejected", "confirmed"].includes(interledgerState.status);
+    const websiteState = useSyncExternalStore(
+        websiteExpenses.subscribe,
+        websiteExpenses.getSnapshot,
+    );
+    const websiteMaster = useSyncExternalStore(
+        websiteRecords.subscribe,
+        websiteRecords.getSnapshot,
+    );
+    const unresolvedWebsite = (status: string) =>
+        !["idle", "rejected", "confirmed", "conflict"].includes(status);
+    const websiteLocked =
+        unresolvedWebsite(websiteState.status) || unresolvedWebsite(websiteMaster.status);
+    const recoveryTab = unresolvedWebsite(websiteState.status) ? "spend" : websiteMaster.plan?.tab;
+    const websiteRecovery = websiteLocked
+        ? unresolvedWebsite(websiteState.status)
+            ? websiteState.plan?.ledgerId
+            : websiteMaster.plan?.ledgerId
+        : undefined;
+    const [websiteTab, setWebsiteTab] = useState<WebsiteTab>("directory");
     const platformTransferState = useSyncExternalStore(
         platformTransfers.subscribe,
         platformTransfers.getSnapshot,
@@ -483,6 +510,7 @@ export function BusinessWorkspace({
         invoiceEditing ||
         profileLocked ||
         interledgerLocked ||
+        websiteLocked ||
         platformTransferLocked ||
         priceLocked;
     const [view, setView] = useState<View>(initialView);
@@ -523,6 +551,7 @@ export function BusinessWorkspace({
         accounts: t("账户", "Accounts"),
         controls: t("往来余额", "Control balances"),
         interledger: t("代付与偿还", "Advances and repayments"),
+        websites: t("网站与订阅", "Websites & subscriptions"),
         "platform-transfers": t("平台充提", "Platform transfers"),
         valuation: t("汇总与估值", "Consolidated reports"),
         periods: t("结账与重开", "Period closing"),
@@ -565,6 +594,7 @@ export function BusinessWorkspace({
             !invoiceLocked &&
             !profileLocked &&
             !interledgerLocked &&
+            !websiteLocked &&
             !platformTransferLocked &&
             !priceLocked
         )
@@ -591,6 +621,7 @@ export function BusinessWorkspace({
         invoiceLocked,
         profileLocked,
         interledgerLocked,
+        websiteLocked,
         platformTransferLocked,
         priceLocked,
     ]);
@@ -598,6 +629,15 @@ export function BusinessWorkspace({
         if (interledgerLocked) setView("interledger");
         if (priceLocked) setView("valuation");
     }, [interledgerLocked, priceLocked]);
+    useEffect(() => {
+        if (!websiteRecovery) return;
+        const target = entities.find((e) => e.ledger.id === websiteRecovery);
+        if (target) {
+            setSelectedId(target.id);
+            setWebsiteTab(recoveryTab ?? "directory");
+            setView("websites");
+        }
+    }, [entities, websiteRecovery, recoveryTab]);
     useEffect(() => {
         if (!platformRecoveryLedger) return;
         const owner = entities.find((item) => item.ledger.id === platformRecoveryLedger);
@@ -1300,6 +1340,7 @@ export function BusinessWorkspace({
                             view !== "files" &&
                             view !== "ocr" &&
                             view !== "recurring" &&
+                            view !== "websites" &&
                             view !== "reminders" &&
                             view !== "business-confirmations" &&
                             view !== "business-settlements" &&
@@ -1512,6 +1553,40 @@ export function BusinessWorkspace({
                                 onUnauthorized={onUnauthorized}
                             />
                         )}
+                        {view === "websites" && current && (
+                            <WebsiteWorkspace
+                                key={entity.ledger.id}
+                                ctx={{
+                                    session,
+                                    entity,
+                                    entities,
+                                    accounts: current.accounts,
+                                    categories: current.categories,
+                                    assets,
+                                    locale,
+                                    onUnauthorized,
+                                    controller: websiteExpenses,
+                                    records: websiteRecords,
+                                    editTool: (account) =>
+                                        openEditor({ kind: "account", value: account }),
+                                }}
+                                tab={websiteTab}
+                                onTab={setWebsiteTab}
+                                onChanged={reload}
+                            />
+                        )}
+                        {view === "transactions" && !financialEditing && (
+                            <button
+                                className="secondary-button"
+                                disabled={navigationLocked}
+                                onClick={() => {
+                                    setWebsiteTab("spend");
+                                    navigate("websites");
+                                }}
+                            >
+                                {t("登记网站支出", "Record website expense")}
+                            </button>
+                        )}
                         {view === "transactions" && (
                             <TransactionsPanel
                                 key={entity.ledger.id}
@@ -1579,6 +1654,17 @@ export function BusinessWorkspace({
                         )}
                         {view === "overview" && (
                             <>
+                                <WebsiteAgenda
+                                    key={entity.ledger.id}
+                                    ledger={entity.ledger.id}
+                                    refresh={refresh}
+                                    locale={locale}
+                                    onUnauthorized={onUnauthorized}
+                                    onOpen={() => {
+                                        setWebsiteTab("subscriptions");
+                                        navigate("websites");
+                                    }}
+                                />
                                 <Dashboard
                                     entity={entity}
                                     locale={locale}

@@ -44,9 +44,16 @@ def test_revision_header_ddl_matches_model_and_only_extends_the_current_catalog(
             "quote_observations",
             "reminder_inbox_deliveries",
             "platform_transfers",
+            "websites",
+            "website_accounts",
+            "website_bindings",
+            "payment_tool_changes",
+            "expense_plans",
+            "expense_drafts",
+            "website_expense_records",
         }
     )
-    assert len(set(get_args(EntityType))) == 56
+    assert len(set(get_args(EntityType))) == 63
     table = BusinessCreditRevision.__table__
     original_fks = [
         fk

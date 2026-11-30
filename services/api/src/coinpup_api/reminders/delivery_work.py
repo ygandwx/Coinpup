@@ -8,6 +8,8 @@ from coinpup_api.reminders.delivery_commands import store_clock
 from coinpup_api.reminders.delivery_models import ReminderDeliveryConfig as Config
 from coinpup_api.reminders.delivery_models import ReminderDeliveryConfigRevision as ConfigRevision
 from coinpup_api.reminders.delivery_plan import project_delivery_plan
+from coinpup_api.reminders.inbox_models import ReminderInboxDelivery as Inbox
+from coinpup_api.reminders.models import ReminderEvent as Event
 from coinpup_api.reminders.models import ReminderEventRevision as EventRevision
 from coinpup_api.reminders.service import ReminderService
 
@@ -45,11 +47,26 @@ class ReminderDeliveryWork(ReminderService):
                 statement = statement.where(Ledger.id > after)
             return session.scalars(statement.order_by(Ledger.id).limit(limit)).all()
 
-    def candidate_events(self, owner, ledger, *, after=None, limit=50):
+    def candidate_events(self, owner, ledger, *, after=None, limit=50, scheduled_channel=None):
         _page(limit, 0)
         with self._transaction(owner, read_only=True) as session:
             self._ledger(session, owner, ledger)
             statement = select(Config.event_id).where(Config.ledger_id == ledger)
+            if scheduled_channel is not None:
+                statement = statement.join(Event, Event.id == Config.event_id).where(
+                    Event.ledger_id == ledger, Event.event_kind == "scheduled", Config.enabled
+                )
+                if scheduled_channel == "inbox":
+                    delivered = (
+                        select(Inbox.id)
+                        .where(
+                            Inbox.event_id == Config.event_id, Inbox.planned_at == Config.planned_at
+                        )
+                        .exists()
+                    )
+                    statement = statement.where(Config.inbox_enabled, ~delivered)
+                else:
+                    statement = statement.where(Config.email_enabled)
             if after is not None:
                 statement = statement.where(Config.event_id > after)
             return session.scalars(statement.order_by(Config.event_id).limit(limit)).all()

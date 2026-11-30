@@ -40,6 +40,13 @@ def test_member_freezes_the_real_table_and_extends_only_the_accepted_header_cata
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     }
     for stmt in (CreateTable(t), *(CreateIndex(i) for i in t.indexes)):
         assert " ".join(str(stmt.compile(dialect=dialect())).split()) in " ".join(

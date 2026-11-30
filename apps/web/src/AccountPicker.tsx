@@ -20,6 +20,7 @@ type Props = {
     defaultValue?: string;
     name?: string;
     disabled?: boolean;
+    required?: boolean;
     retainedLabel?: string;
     describedBy?: string;
     onChange?: (value: string) => void;
@@ -35,6 +36,7 @@ export function AccountPicker({
     defaultValue = "",
     name,
     disabled,
+    required = true,
     retainedLabel,
     describedBy,
     onChange,
@@ -81,7 +83,7 @@ export function AccountPicker({
                     ref={select}
                     name={name}
                     value={selected}
-                    required
+                    required={required}
                     disabled={disabled}
                     aria-describedby={describedBy}
                     onChange={(event) => choose(event.currentTarget.value)}

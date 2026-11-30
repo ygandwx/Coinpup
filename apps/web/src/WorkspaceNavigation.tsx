@@ -12,6 +12,7 @@ const groups = [
             ["overview", "grid"],
             ["accounts", "wallet"],
             ["transactions", "transfer"],
+            ["websites", "calendar"],
             ["platform-transfers", "link"],
             ["files", "folder"],
             ["ocr", "scan"],

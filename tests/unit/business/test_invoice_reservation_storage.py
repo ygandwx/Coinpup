@@ -29,6 +29,13 @@ def test_frozen_reservation_schema_matches_model_and_current_notification_types(
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     )
     assert InvoiceReservation.__table__.c.logo_file_id.references(StoredFile.__table__.c.id)
     statement = CreateTable(InvoiceReservation.__table__).compile(dialect=dialect())

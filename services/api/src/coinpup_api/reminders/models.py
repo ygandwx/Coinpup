@@ -34,7 +34,8 @@ class ReminderEvent(Base):
         ),
         CheckConstraint("version > 0", name="ck_reminder_event_version"),
         CheckConstraint(
-            "event_kind IN ('annual', 'tax', 'certificate')", name="ck_reminder_event_kind"
+            "event_kind IN ('annual', 'tax', 'certificate', 'scheduled')",
+            name="ck_reminder_event_kind",
         ),
         CheckConstraint("btrim(title) <> ''", name="ck_reminder_event_title"),
         CheckConstraint(

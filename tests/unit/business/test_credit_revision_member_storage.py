@@ -40,8 +40,15 @@ def test_member_ddl_catalog_and_operation_history_keys():
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     }
-    assert len(get_args(EntityType)) == 56
+    assert len(get_args(EntityType)) == 63
     table = BusinessCreditRevisionMember.__table__
     assert " ".join(str(CreateTable(table).compile(dialect=dialect())).split()) in " ".join(
         migration["_SCHEMA_SQL"].split()

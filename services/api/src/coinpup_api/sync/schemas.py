@@ -102,6 +102,13 @@ EntityType = Literal[
     "quote_observations",
     "reminder_inbox_deliveries",
     "platform_transfers",
+    "websites",
+    "website_accounts",
+    "website_bindings",
+    "payment_tool_changes",
+    "expense_plans",
+    "expense_drafts",
+    "website_expense_records",
 ]
 ChangeKind = Literal["upsert", "archive", "restore", "cancel"]
 

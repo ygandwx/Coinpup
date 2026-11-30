@@ -40,6 +40,13 @@ class ReminderService(LedgerService):
         return row
 
     @staticmethod
+    def _editable_event(row):
+        if row.event_kind == "scheduled":
+            raise LedgerError(
+                "scheduled_reminder_readonly", 409, "Edit the source schedule or card terms."
+            )
+
+    @staticmethod
     def _evaluate(entity, kind, selection):
         if selection is None:
             return dict(
@@ -100,6 +107,7 @@ class ReminderService(LedgerService):
             _, entity = self._ledger(session, owner_id, ledger_id, write=True)
             row = self._event(session, ledger_id, identifier)
             _version(row, payload.expected_version)
+            self._editable_event(row)
             if row.archived and action != "restore":
                 raise LedgerError("reminder_archived", 409, "Restore the reminder before editing.")
             values = change(row, entity)
@@ -180,7 +188,9 @@ class ReminderService(LedgerService):
         _page(limit, offset)
         with self._transaction(owner_id, read_only=True) as session:
             self._ledger(session, owner_id, ledger_id)
-            statement = select(Event).where(Event.ledger_id == ledger_id)
+            statement = select(Event).where(
+                Event.ledger_id == ledger_id, Event.event_kind != "scheduled"
+            )
             if not include_archived:
                 statement = statement.where(Event.archived.is_(False))
             if not include_completed:

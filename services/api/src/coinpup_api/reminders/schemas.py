@@ -91,7 +91,7 @@ class ReminderTransition(ReminderCommand):
 class ReminderResponse(RecordResponse):
     id: UUID
     ledger_id: UUID
-    event_kind: Kind
+    event_kind: Literal["annual", "tax", "certificate", "scheduled"]
     title: str
     notes: str | None
     evaluation: dict | None

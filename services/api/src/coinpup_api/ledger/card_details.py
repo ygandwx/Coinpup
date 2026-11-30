@@ -91,6 +91,7 @@ _NON_PAN_FIELDS = {
     "walletstorage",
     "cashlocation",
     "creditlimit",
+    "annualfeeamount",
     "cardholder",
 }
 
@@ -157,6 +158,16 @@ def valid_account_details(kind: str, details: dict[str, str], previous: dict[str
             if not re.fullmatch(r"(?:0[1-9]|1[0-2])/[0-9]{2}", value):
                 return False
         if kind != "credit_card":
+            if normalized in {
+                "statementday",
+                "paymentdueday",
+                "creditlimit",
+                "creditlimitassetid",
+                "annualfeeamount",
+                "annualfeeassetid",
+                "annualfeedate",
+            }:
+                return False
             continue
         if normalized in {"statementday", "paymentdueday"} and not re.fullmatch(
             r"(?:[1-9]|[12][0-9]|3[01])", value

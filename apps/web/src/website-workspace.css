@@ -1,0 +1,74 @@
+.website-work {
+    display: grid;
+    gap: var(--space-4, 1rem);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.website-work .website-tabs,
+.website-work .mini-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.website-work .website-tabs {
+    margin: 0;
+    padding: 0 0 0.65rem;
+    border-bottom: 1px solid var(--line);
+}
+.website-work button[aria-pressed="true"] {
+    border-color: var(--action);
+    font-weight: 700;
+}
+.website-work .field {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+}
+.website-work form,
+.website-work .site-record {
+    display: grid;
+    gap: 0.75rem;
+}
+.website-work .site-record {
+    border-top: 1px solid var(--line);
+    padding: 0.85rem 0;
+    min-width: 0;
+}
+.website-work .site-record h3,
+.website-work .site-record p {
+    margin: 0;
+}
+.website-work .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.website-work fieldset {
+    display: grid;
+    gap: 0.65rem;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+}
+.website-work input,
+.website-work select,
+.website-work textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+.website-work .field input:not([type="checkbox"]),
+.website-work .field select,
+.website-work .field textarea {
+    width: 100%;
+}
+.website-work .account-picker {
+    min-width: 0;
+}
+.website-work .receipt-amount {
+    font-variant-numeric: tabular-nums;
+}
+.website-work details summary {
+    cursor: pointer;
+}

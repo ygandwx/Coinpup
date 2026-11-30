@@ -38,6 +38,13 @@ def test_refund_revision_migration_extends_the_catalog_with_one_gated_table():
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     }
     table = BusinessRefundRevision.__table__
     sql = " ".join(str(CreateTable(table).compile(dialect=dialect())).split())

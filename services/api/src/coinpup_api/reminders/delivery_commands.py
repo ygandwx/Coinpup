@@ -67,6 +67,7 @@ class ReminderDeliveryCommands(ReminderService):
             _, entity = self._ledger(session, owner, ledger, write=True)
             event = self._event(session, ledger, identifier)
             _version(event, payload.expected_event_version)
+            self._editable_event(event)
             if event.archived:
                 raise LedgerError("reminder_archived", 409, "Restore the reminder before editing.")
             row = session.scalar(

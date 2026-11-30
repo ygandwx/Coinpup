@@ -24,6 +24,7 @@ from coinpup_api.settlement.schemas import (
     InterledgerRepayment,
     InterledgerSettings,
 )
+from coinpup_api.websites.tool_state import require_active_tool
 
 RECEIVABLE = "intercompany.receivable"
 PAYABLE = "intercompany.payable"
@@ -216,6 +217,9 @@ class InterledgerService(BalanceQueries, PostingCore):
         persist_posting(session, owner, beneficiary, kind, payload.transaction_date, second, now)
         return first.operation_id, second.operation_id
 
+    def _check_advance_tool(self, session, payer, payload):
+        require_active_tool(session, payer, payload.payer_account_id, payload.transaction_date)
+
     def advance(self, owner, payload, key, *, raw_body=None):
         _key(key)
         payer, beneficiary = payload.payer_ledger_id, payload.beneficiary_ledger_id
@@ -229,6 +233,7 @@ class InterledgerService(BalanceQueries, PostingCore):
                 asset = asset_definition(self._assets(session, [payload.asset_id])[0])
                 quantity = _quantity(payload.amount, asset)
                 self._account(session, payer, payload.payer_account_id, asset.asset_id)
+                self._check_advance_tool(session, payer, payload)
                 category = session.scalar(
                     select(Category).where(
                         Category.id == payload.expense_category_id,

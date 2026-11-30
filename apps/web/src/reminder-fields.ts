@@ -32,6 +32,7 @@ export const reminderRuleKey = (rule: Pick<ReminderRule, "id" | "version">) =>
     JSON.stringify([rule.id, rule.version]);
 
 export function reminderFields(row?: Reminder): ReminderFields {
+    if (row?.event_kind === "scheduled") return invalid("scheduled_reminder_readonly");
     const evidence = object(row?.evaluation) ? row.evaluation : null;
     const rule = object(evidence?.rule) ? evidence.rule : null;
     const inputs = object(evidence?.inputs) ? evidence.inputs : null;

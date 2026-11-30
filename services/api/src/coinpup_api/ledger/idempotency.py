@@ -35,6 +35,8 @@ _EXCHANGE_V1_FIELDS = {
 _FEE_V1_FIELDS = {"account_id", "asset_id", "amount", "category_id"}
 _SPLIT_V1_FIELDS = {"category_id", "amount"}
 _ROUTES = {
+    "website_expense": "/api/v1/ledgers/{ledger_id}/website-expenses",
+    "expense_draft_confirm": "/api/v1/ledgers/{ledger_id}/expense-drafts/{operation_id}/confirm",
     "platform_transfer": "/api/v1/ledgers/{ledger_id}/platform-transfers",
     "platform_cancel": "/api/v1/ledgers/{ledger_id}/platform-transfers/{operation_id}/cancel",
     "interledger_advance": "/api/v1/interledger/advances",
