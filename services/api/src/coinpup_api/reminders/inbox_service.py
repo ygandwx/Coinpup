@@ -30,7 +30,7 @@ class ReminderInboxView(BaseModel):
     delivered_at: datetime
     read_at: datetime | None
     title: str
-    event_kind: Literal["annual", "tax", "certificate"]
+    event_kind: Literal["annual", "tax", "certificate", "scheduled"]
     due_date: date
     date_basis: Literal["manual", "calculated"]
     locale: Literal["en", "zh"]

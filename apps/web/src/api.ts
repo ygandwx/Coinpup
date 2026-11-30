@@ -147,7 +147,7 @@ export async function writeJson<T>(
     path: string,
     csrfToken: string,
     body: unknown,
-    method: "POST" | "PATCH" | "PUT" = "POST",
+    method: "POST" | "PATCH" | "PUT" | "DELETE" = "POST",
     idempotencyKey?: string,
     signal?: AbortSignal,
     decode?: DecodeJSON,

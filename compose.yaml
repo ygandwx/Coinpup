@@ -37,6 +37,22 @@ services:
       interval: 15s
       timeout: 6s
       retries: 3
+  subscriptions:
+    build: .
+    command: ["python", "-m", "coinpup_api.jobs.subscriptions"]
+    restart: unless-stopped
+    network_mode: "service:api"
+    environment:
+      COINPUP_ENVIRONMENT: development
+      COINPUP_DATABASE_URL: postgresql+psycopg://coinpup:${POSTGRES_PASSWORD:?Run python scripts/init_env.py first}@postgres:5432/coinpup
+      COINPUP_PRIVATE_KEY_FILE: /run/secrets/coinpup_account_key
+      COINPUP_REMINDER_MAIL_CAPTURE_ENABLED: ${COINPUP_REMINDER_MAIL_CAPTURE_ENABLED:-false}
+      COINPUP_REMINDER_MAIL_CAPTURE_PORT: ${COINPUP_REMINDER_MAIL_CAPTURE_PORT:-1025}
+    secrets:
+      - coinpup_account_key
+    depends_on:
+      api:
+        condition: service_healthy
 secrets:
   coinpup_account_key:
     file: ${COINPUP_PRIVATE_KEY_FILE:?Supply the external account key file}

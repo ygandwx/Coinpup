@@ -551,3 +551,11 @@ python -m piptools compile pyproject.toml --extra invoice --constraint requireme
 暂存 token。FileStore 的清理沿用既有尽力执行约定，I/O 失败可能保留暂存现场；不会
 删除任何已发布 blob 来回滚。部分发布、竞争或未知结果留下的孤立原件按 ADR0012 保留。
 重试仍使用原冻结输入/意图，规范文件去重及元数据封存属于后续发行事务，本包不开放 API。
+
+## 网站账号与周期提醒升级（0119）
+
+保留升级前代码版本，先按本手册生成数据库和原件的一致 bundle，另行保管已有的账户加密密钥。用升级镜像及同一外置密钥运行 `python -m alembic upgrade head`，核对 `python -m alembic current` 为 `20261130_0119`，随后执行 `python -m alembic check` 并检查 API 就绪。迁移新增资料、事件与回执表；已有卡号和私密账户字段继续使用 0118 的信封。
+
+对现有 Compose 测试实例，先执行 `docker compose build api subscriptions`。迁移检查通过后执行 `docker compose up -d --wait api subscriptions`。后台服务每分钟按 UTC 扫描活动账本，使用与 API 相同的数据库、加密密钥和应用版本。可在该服务中执行 `python -m coinpup_api.jobs.subscriptions --once` 手动补跑。待确认支出的数量和提醒投递记录可在网页核对。邮件沿用已授权的 SMTP 设置，测试只用本地捕获器。服务日志记录失败账本的处理结果，避免打印请求体、账号标识、收件人或密钥。
+
+发生故障时保留现场和数据库。先在全新的目标和独立原件目录恢复升级前 bundle，挂载原密钥，使用与备份对应的旧版本核对。写入 0119 业务历史后，降级会被拒绝。切换前需要核对升级后的新数据。

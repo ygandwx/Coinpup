@@ -44,7 +44,8 @@ class ReminderInboxDelivery(Base):
         ),
         CheckConstraint("channel = 'inbox'", name="ck_reminder_inbox_channel"),
         CheckConstraint(
-            "event_kind IN ('annual','tax','certificate')", name="ck_reminder_inbox_kind"
+            "event_kind IN ('annual','tax','certificate','scheduled')",
+            name="ck_reminder_inbox_kind",
         ),
         CheckConstraint("locale IN ('en','zh')", name="ck_reminder_inbox_locale"),
         CheckConstraint(

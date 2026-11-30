@@ -44,6 +44,13 @@ def test_credit_models_match_frozen_sql_and_current_change_types():
             "quote_observations",
             "reminder_inbox_deliveries",
             "platform_transfers",
+            "websites",
+            "website_accounts",
+            "website_bindings",
+            "payment_tool_changes",
+            "expense_plans",
+            "expense_drafts",
+            "website_expense_records",
         }
     )
     frozen = " ".join(migration["_SCHEMA_SQL"].split())

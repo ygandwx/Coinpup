@@ -35,6 +35,13 @@ def test_evidence_extends_the_catalog_and_matches_frozen_postgres_ddl():
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     }
     table = BusinessRefundRevisionReturn.__table__
     assert len(table.name) <= 32

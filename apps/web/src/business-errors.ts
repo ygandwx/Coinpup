@@ -15,6 +15,48 @@ export function businessError(error: unknown, locale: Locale): string {
             "这条记录已被修改。你的输入已保留；选择“重新载入”会替换当前输入。",
             "This record changed elsewhere. Your input is preserved; Reload replaces it with the latest record.",
         );
+    const websiteErrors: Record<string, [string, string]> = {
+        payment_tool_inactive: [
+            "这个支付工具已停用或到期。请明确选择本次实际付款的工具。",
+            "This payment tool is unavailable. Select the tool actually used for this charge.",
+        ],
+        payment_tool_replacement_required: [
+            "请选择替代工具，或先逐项结束当前绑定并处理有效订阅。",
+            "Select a replacement or resolve the current bindings and active subscriptions first.",
+        ],
+        replacement_asset_unavailable: [
+            "替代工具需要支持所有有效订阅的入账币种。",
+            "Enable each active subscription’s charged currency on the replacement tool.",
+        ],
+        interledger_disabled: [
+            "请先在“代付与偿还”中启用跨主体代付。",
+            "Enable interledger advances under Advances and repayments first.",
+        ],
+        expense_plan_calendar: [
+            "此计划已生成周期。更改计划日或频率需新建事项。",
+            "This schedule has generated occurrences. Create a new item to change the anchor or frequency.",
+        ],
+        expense_defer_date: ["延期日必须晚于今天。", "Select a future deferral date."],
+        expense_deferred: [
+            "需等到延期日再恢复事项。",
+            "Resume the item on or after its deferral date.",
+        ],
+        card_annual_fee: [
+            "请同时设置年费金额和日期。",
+            "Enter the annual fee amount and annual fee date together.",
+        ],
+        amount_mismatch: [
+            "同币种的原币和扣款本金必须一致，手续费另填。",
+            "The original and charged principal must match for the same currency. Enter the fee separately.",
+        ],
+        website_account_inactive: ["请选择有效网站账号。", "Choose an active website account."],
+        website_archived: [
+            "请先恢复网站或选择其他网站。",
+            "Restore this website or choose another one.",
+        ],
+    };
+    if (error.code && Object.hasOwn(websiteErrors, error.code))
+        return t(...websiteErrors[error.code]);
     if (error.code === "invalid_crypto_platform")
         return t(
             "请检查平台名称、托管方式和平台资料。",

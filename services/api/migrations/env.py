@@ -11,8 +11,11 @@ from coinpup_api.quotes import market_models  # noqa: F401
 from coinpup_api.quotes import models as quote_models  # noqa: F401
 from coinpup_api.reminders import inbox_models, mail_models  # noqa: F401
 from coinpup_api.settlement import models as settlement_models  # noqa: F401
+from coinpup_api.spending import models as spending_models  # noqa: F401
+from coinpup_api.subscriptions import models as subscription_models  # noqa: F401
 from coinpup_api.sync import ack_models, device_models, financial_sync_models  # noqa: F401
 from coinpup_api.sync import models as sync_models  # noqa: F401
+from coinpup_api.websites import models as website_models  # noqa: F401
 from sqlalchemy import create_engine, pool
 
 target_metadata = Base.metadata

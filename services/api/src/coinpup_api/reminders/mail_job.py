@@ -14,7 +14,9 @@ def capture_connection(port):
     return SMTP("127.0.0.1", port, timeout=10)
 
 
-def run_reminder_email(engine, owner, ledger, *, sender, connect, page_size=50):
+def run_reminder_email(
+    engine, owner, ledger, *, sender, connect, page_size=50, scheduled_only=False
+):
     if type(page_size) is not int or not 1 <= page_size <= 100:
         raise ValueError("The email scan page size must be 1–100.")
     sender = single_mailbox(sender)
@@ -22,7 +24,10 @@ def run_reminder_email(engine, owner, ledger, *, sender, connect, page_size=50):
     after = None
     counts = Counter()
     scanned = 0
-    while events := service.candidate_events(owner, ledger, after=after, limit=page_size):
+    selector = {"scheduled_channel": "email"} if scheduled_only else {}
+    while events := service.candidate_events(
+        owner, ledger, after=after, limit=page_size, **selector
+    ):
         for event in events:
             scanned += 1
             claim = service.claim(owner, ledger, event, sender)

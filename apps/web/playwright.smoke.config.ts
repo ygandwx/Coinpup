@@ -8,6 +8,7 @@ export const smokeSpecs = [
     "structure.spec.ts",
     "card-accounts.spec.ts",
     "crypto-platform-accounts.spec.ts",
+    "website-subscriptions.spec.ts",
     "asset-presets.spec.ts",
     "dashboard.spec.ts",
     "posting.spec.ts",

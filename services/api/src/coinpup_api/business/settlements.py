@@ -40,6 +40,7 @@ from coinpup_api.ledger.models import AssetRecord, CommandReceipt
 from coinpup_api.ledger.money import Amount
 from coinpup_api.ledger.period_checks import require_open_period
 from coinpup_api.ledger.service import LedgerError, _not_found
+from coinpup_api.websites.tool_state import require_active_tool
 
 
 def replay(receipt, ledger_id, payload, digest, payment):
@@ -223,6 +224,12 @@ class BusinessSettlementService(FeeCommands, BalanceQueries, PostingCore):
                         "party_role", 422, "The party profile does not support this payment."
                     )
                 self._account(session, ledger_id, payload.account_id, payload.asset_id)
+                if payload.direction == "payout":
+                    require_active_tool(
+                        session, ledger_id, payload.account_id, payload.transaction_date
+                    )
+                for fee_account in {fee.account_id for fee in payload.fees}:
+                    require_active_tool(session, ledger_id, fee_account, payload.transaction_date)
             try:
                 principal = (
                     None

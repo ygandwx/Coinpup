@@ -1503,6 +1503,12 @@ def delivery_config_migration():
         if on_email_head:
             reminder_email_migration()["upgrade"]()
             reminder_inbox_migration()["upgrade"]()
+            if connection.scalar(text("SELECT to_regclass('public.expense_plans') IS NOT NULL")):
+                # Recreated 0025/0113 tables retain the exact 0119 reminder kinds on this head.
+                sql = Path(__file__).resolve().parents[2] / (
+                    "services/api/migrations/versions/sql/0119/scheduled_kinds.sql"
+                )
+                connection.exec_driver_sql(sql.read_text(encoding="utf-8"))
         if connection.exec_driver_sql("SELECT to_regclass('public.business_payments')").scalar():
             # An isolated older round trip must not erase the extant newer type registrations.
             _restore_current_change_types(connection)
@@ -1725,6 +1731,11 @@ def _restore_current_change_types(connection):
         entity_types += ", 'reminder_inbox_deliveries'"
     if connection.scalar(text("SELECT to_regclass('public.platform_transfers') IS NOT NULL")):
         entity_types += ", 'platform_transfers'"
+    if connection.scalar(text("SELECT to_regclass('public.website_expense_records') IS NOT NULL")):
+        entity_types += (
+            ", 'websites', 'website_accounts', 'website_bindings', 'payment_tool_changes', "
+            "'expense_plans', 'expense_drafts', 'website_expense_records'"
+        )
     connection.exec_driver_sql("ALTER TABLE change_log DROP CONSTRAINT ck_change_log_entity_type")
     connection.exec_driver_sql(
         "ALTER TABLE change_log ADD CONSTRAINT ck_change_log_entity_type CHECK "
@@ -1850,6 +1861,8 @@ def structure_database(request):
                 "business_allocation_return_lines, business_allocation_returns, "
                 "business_allocation_lines, business_allocations, business_payments, "
                 "recurring_invoice_instances, recurring_invoice_rules, "
+                "website_expense_records, expense_drafts, expense_plans, expense_card_clocks, "
+                "website_bindings, payment_tool_changes, website_accounts, websites, "
                 "platform_transfers, command_receipts, opening_positions, journal_lines, journals, "
                 "financial_operations, account_assets, accounts, business_document_lines, "
                 "business_invoice_completions, "

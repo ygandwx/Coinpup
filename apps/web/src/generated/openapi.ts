@@ -1402,6 +1402,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ledgers/{ledger_id}/expense-agenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Expense Agenda */
+        get: operations["get_expense_agenda_api_v1_ledgers__ledger_id__expense_agenda_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Expense Drafts */
+        get: operations["list_expense_drafts_api_v1_ledgers__ledger_id__expense_drafts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-drafts/{draft_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Expense Draft */
+        post: operations["confirm_expense_draft_api_v1_ledgers__ledger_id__expense_drafts__draft_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-drafts/{draft_id}/not-charged": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark Not Charged */
+        post: operations["mark_not_charged_api_v1_ledgers__ledger_id__expense_drafts__draft_id__not_charged_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Expense Plans */
+        get: operations["list_expense_plans_api_v1_ledgers__ledger_id__expense_plans_get"];
+        put?: never;
+        /** Create Expense Plan */
+        post: operations["create_expense_plan_api_v1_ledgers__ledger_id__expense_plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Expense Plan */
+        put: operations["update_expense_plan_api_v1_ledgers__ledger_id__expense_plans__plan_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/expense-plans/{plan_id}/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Expense Plan State */
+        post: operations["change_expense_plan_state_api_v1_ledgers__ledger_id__expense_plans__plan_id__state_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ledgers/{ledger_id}/expenses": {
         parameters: {
             query?: never;
@@ -1939,6 +2059,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ledgers/{ledger_id}/payment-tools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Payment Tools */
+        get: operations["list_payment_tools_api_v1_ledgers__ledger_id__payment_tools_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/payment-tools/{payment_tool_id}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payment Tool Impact */
+        get: operations["payment_tool_impact_api_v1_ledgers__ledger_id__payment_tools__payment_tool_id__impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/payment-tools/{payment_tool_id}/lifecycle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Payment Tool */
+        post: operations["change_payment_tool_api_v1_ledgers__ledger_id__payment_tools__payment_tool_id__lifecycle_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ledgers/{ledger_id}/period": {
         parameters: {
             query?: never;
@@ -2460,6 +2631,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ledgers/{ledger_id}/website-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Website Accounts */
+        get: operations["list_website_accounts_api_v1_ledgers__ledger_id__website_accounts_get"];
+        put?: never;
+        /** Create Website Account */
+        post: operations["create_website_account_api_v1_ledgers__ledger_id__website_accounts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/website-accounts/{website_account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Website Account */
+        put: operations["edit_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__put"];
+        post?: never;
+        /** Delete Website Account */
+        delete: operations["delete_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/website-accounts/{website_account_id}/bindings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Website Binding History */
+        get: operations["website_binding_history_api_v1_ledgers__ledger_id__website_accounts__website_account_id__bindings_get"];
+        put?: never;
+        /** Bind Website Account */
+        post: operations["bind_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__bindings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/website-expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Website Expense History */
+        get: operations["website_expense_history_api_v1_ledgers__ledger_id__website_expenses_get"];
+        put?: never;
+        /** Create Website Expense */
+        post: operations["create_website_expense_api_v1_ledgers__ledger_id__website_expenses_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/websites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Websites */
+        get: operations["list_websites_api_v1_ledgers__ledger_id__websites_get"];
+        put?: never;
+        /** Create Website */
+        post: operations["create_website_api_v1_ledgers__ledger_id__websites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ledgers/{ledger_id}/websites/{website_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Website */
+        put: operations["edit_website_api_v1_ledgers__ledger_id__websites__website_id__put"];
+        post?: never;
+        /** Delete Website */
+        delete: operations["delete_website_api_v1_ledgers__ledger_id__websites__website_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/quotes/effective": {
         parameters: {
             query?: never;
@@ -2771,6 +3050,62 @@ export interface components {
             kind?: ("bank" | "cash" | "wechat" | "alipay" | "credit_card" | "debit_card" | "paypal" | "wise" | "stripe" | "crypto") | null;
             /** Name */
             name?: string | null;
+        };
+        /** AffectedBinding */
+        AffectedBinding: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Website Account Id
+             * Format: uuid
+             */
+            website_account_id: string;
+        };
+        /** AffectedDraft */
+        AffectedDraft: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /** Title */
+            title: string;
+            /** Version */
+            version: number;
+        };
+        /** AffectedSubscription */
+        AffectedSubscription: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /** Overdue Drafts */
+            overdue_drafts: number;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /** Version */
+            version: number;
         };
         /** AllocationLineCreate */
         AllocationLineCreate: {
@@ -4558,7 +4893,7 @@ export interface components {
              * Entity Type
              * @enum {string}
              */
-            entity_type: "entities" | "ledgers" | "accounts" | "account_assets" | "categories" | "assets" | "financial_operations" | "stored_files" | "operation_file_links" | "ocr_jobs" | "ocr_drafts" | "ocr_confirmations" | "business_parties" | "business_documents" | "business_document_lines" | "ledger_periods" | "ledger_period_audits" | "ledger_period_receipts" | "business_projects" | "recurring_invoice_rules" | "recurring_invoice_instances" | "reminder_events" | "reminder_event_revisions" | "reminder_delivery_configs" | "reminder_delivery_revisions" | "business_confirmations" | "business_postings" | "business_payments" | "business_allocations" | "business_allocation_lines" | "business_allocation_returns" | "business_allocation_return_lines" | "business_refunds" | "business_refund_returns" | "business_credits" | "business_credit_lines" | "business_credit_revisions" | "business_credit_revision_members" | "business_refund_revisions" | "business_refund_revision_returns" | "business_return_revisions" | "business_return_revision_members" | "business_document_revisions" | "business_document_revision_lines" | "business_document_accruals" | "business_invoice_profiles" | "business_invoice_reservations" | "business_invoice_completions" | "interledger_settings" | "interledger_groups" | "manual_prices" | "reminder_email_deliveries" | "reminder_email_evidence" | "quote_observations" | "reminder_inbox_deliveries" | "platform_transfers";
+            entity_type: "entities" | "ledgers" | "accounts" | "account_assets" | "categories" | "assets" | "financial_operations" | "stored_files" | "operation_file_links" | "ocr_jobs" | "ocr_drafts" | "ocr_confirmations" | "business_parties" | "business_documents" | "business_document_lines" | "ledger_periods" | "ledger_period_audits" | "ledger_period_receipts" | "business_projects" | "recurring_invoice_rules" | "recurring_invoice_instances" | "reminder_events" | "reminder_event_revisions" | "reminder_delivery_configs" | "reminder_delivery_revisions" | "business_confirmations" | "business_postings" | "business_payments" | "business_allocations" | "business_allocation_lines" | "business_allocation_returns" | "business_allocation_return_lines" | "business_refunds" | "business_refund_returns" | "business_credits" | "business_credit_lines" | "business_credit_revisions" | "business_credit_revision_members" | "business_refund_revisions" | "business_refund_revision_returns" | "business_return_revisions" | "business_return_revision_members" | "business_document_revisions" | "business_document_revision_lines" | "business_document_accruals" | "business_invoice_profiles" | "business_invoice_reservations" | "business_invoice_completions" | "interledger_settings" | "interledger_groups" | "manual_prices" | "reminder_email_deliveries" | "reminder_email_evidence" | "quote_observations" | "reminder_inbox_deliveries" | "platform_transfers" | "websites" | "website_accounts" | "website_bindings" | "payment_tool_changes" | "expense_plans" | "expense_drafts" | "website_expense_records";
             /** Entity Version */
             entity_version: number;
             /** Ledger Id */
@@ -6056,6 +6391,18 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** ExpectedExpenseVersion */
+        ExpectedExpenseVersion: {
+            /** Expected Version */
+            expected_version: number;
+        };
+        /** ExpenseAgenda */
+        ExpenseAgenda: {
+            /** Drafts */
+            drafts: components["schemas"]["ExpenseDraftView"][];
+            /** Upcoming */
+            upcoming: components["schemas"]["UpcomingExpense"][];
+        };
         /** ExpenseCreate */
         ExpenseCreate: {
             /**
@@ -6089,6 +6436,55 @@ export interface components {
              */
             transaction_date: string;
         };
+        /** ExpenseDraftView */
+        ExpenseDraftView: {
+            /** Booked Asset Id */
+            booked_asset_id: string | null;
+            /** Category Id */
+            category_id: string | null;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Estimated Amount */
+            estimated_amount: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /** Original Asset Id */
+            original_asset_id: string | null;
+            /**
+             * Payer Ledger Id
+             * Format: uuid
+             */
+            payer_ledger_id: string;
+            /** Payment Tool Id */
+            payment_tool_id: string | null;
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "posted" | "not_charged";
+            /** Title */
+            title: string;
+            /** Version */
+            version: number;
+            /** Website Account Id */
+            website_account_id: string | null;
+        };
         /** ExpenseEntry */
         ExpenseEntry: {
             command: components["schemas"]["ExpenseCreate"];
@@ -6097,6 +6493,177 @@ export interface components {
              * @enum {string}
              */
             kind: "expense";
+        };
+        /** ExpensePlanCreate */
+        ExpensePlanCreate: {
+            /**
+             * Anchor Date
+             * Format: date
+             */
+            anchor_date: string;
+            /** Auto Generate */
+            auto_generate: boolean;
+            /** Booked Asset Id */
+            booked_asset_id?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Email Recipient */
+            email_recipient?: string | null;
+            /** Estimated Amount */
+            estimated_amount?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Interval Months */
+            interval_months: number;
+            /**
+             * Item Type
+             * @enum {string}
+             */
+            item_type: "server" | "domain" | "software" | "annual_review" | "address" | "secretary" | "other";
+            /**
+             * Locale
+             * @default zh
+             * @enum {string}
+             */
+            locale?: "en" | "zh";
+            /** Original Asset Id */
+            original_asset_id?: string | null;
+            /** Payer Ledger Id */
+            payer_ledger_id?: string | null;
+            /** Payment Tool Id */
+            payment_tool_id?: string | null;
+            /** Reminder Days */
+            reminder_days: number[];
+            /** Title */
+            title: string;
+            /** Website Account Id */
+            website_account_id?: string | null;
+        };
+        /** ExpensePlanEdit */
+        ExpensePlanEdit: {
+            /**
+             * Anchor Date
+             * Format: date
+             */
+            anchor_date: string;
+            /** Auto Generate */
+            auto_generate: boolean;
+            /** Booked Asset Id */
+            booked_asset_id?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Email Recipient */
+            email_recipient?: string | null;
+            /** Estimated Amount */
+            estimated_amount?: string | null;
+            /** Expected Version */
+            expected_version: number;
+            /** Interval Months */
+            interval_months: number;
+            /**
+             * Item Type
+             * @enum {string}
+             */
+            item_type: "server" | "domain" | "software" | "annual_review" | "address" | "secretary" | "other";
+            /**
+             * Locale
+             * @default zh
+             * @enum {string}
+             */
+            locale?: "en" | "zh";
+            /** Original Asset Id */
+            original_asset_id?: string | null;
+            /** Payer Ledger Id */
+            payer_ledger_id?: string | null;
+            /** Payment Tool Id */
+            payment_tool_id?: string | null;
+            /** Reminder Days */
+            reminder_days: number[];
+            /** Title */
+            title: string;
+            /** Website Account Id */
+            website_account_id?: string | null;
+        };
+        /** ExpensePlanTransition */
+        ExpensePlanTransition: {
+            /** Defer Until */
+            defer_until?: string | null;
+            /** Expected Version */
+            expected_version: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "deferred" | "paused" | "cancelled";
+        };
+        /** ExpensePlanView */
+        ExpensePlanView: {
+            /**
+             * Anchor Date
+             * Format: date
+             */
+            anchor_date: string;
+            /** Auto Generate */
+            auto_generate: boolean;
+            /** Booked Asset Id */
+            booked_asset_id: string | null;
+            /** Category Id */
+            category_id: string | null;
+            /** Defer Until */
+            defer_until: string | null;
+            /** Email Recipient */
+            email_recipient: string | null;
+            /** Estimated Amount */
+            estimated_amount: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Interval Months */
+            interval_months: number;
+            /**
+             * Item Type
+             * @enum {string}
+             */
+            item_type: "server" | "domain" | "software" | "annual_review" | "address" | "secretary" | "other";
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "en" | "zh";
+            /** Next Due Date */
+            next_due_date?: string | null;
+            /** Original Asset Id */
+            original_asset_id: string | null;
+            /**
+             * Payer Ledger Id
+             * Format: uuid
+             */
+            payer_ledger_id: string;
+            /** Payment Tool Id */
+            payment_tool_id: string | null;
+            /** Reminder Days */
+            reminder_days: number[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "paused" | "deferred" | "cancelled" | "finished";
+            /** Title */
+            title: string;
+            /** Version */
+            version: number;
+            /** Website Account Id */
+            website_account_id: string | null;
         };
         /** ExpenseReplacement */
         ExpenseReplacement: {
@@ -7681,6 +8248,94 @@ export interface components {
              */
             target_ledger_id: string;
         };
+        /** PaymentToolChangeView */
+        PaymentToolChangeView: {
+            /**
+             * Changed At
+             * Format: date-time
+             */
+            changed_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reason */
+            reason: string;
+            /** Replacement Tool Id */
+            replacement_tool_id: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "frozen" | "lost" | "disabled" | "closed" | "expired";
+        };
+        /** PaymentToolImpact */
+        PaymentToolImpact: {
+            /** Active Subscriptions */
+            active_subscriptions: components["schemas"]["AffectedSubscription"][];
+            /** Bindings */
+            bindings: components["schemas"]["AffectedBinding"][];
+            /** Expires On */
+            expires_on: string | null;
+            /** History */
+            history: components["schemas"]["PaymentToolChangeView"][];
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /** Naturally Expired */
+            naturally_expired: boolean;
+            /**
+             * Payment Tool Id
+             * Format: uuid
+             */
+            payment_tool_id: string;
+            /** Pending Drafts */
+            pending_drafts: components["schemas"]["AffectedDraft"][];
+            /** Preserved Subscriptions */
+            preserved_subscriptions: components["schemas"]["AffectedSubscription"][];
+            /** Preview Token */
+            preview_token: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "frozen" | "lost" | "disabled" | "closed" | "expired";
+        };
+        /** PaymentToolLifecycle */
+        PaymentToolLifecycle: {
+            /** Preview Token */
+            preview_token: string;
+            /** Reason */
+            reason: string;
+            /** Replacement Tool Id */
+            replacement_tool_id?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "frozen" | "lost" | "disabled" | "closed" | "expired";
+        };
+        /** PaymentToolSummary */
+        PaymentToolSummary: {
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Payment Tool Id
+             * Format: uuid
+             */
+            payment_tool_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "frozen" | "lost" | "disabled" | "closed" | "expired";
+        };
         /** PeriodChange */
         PeriodChange: {
             /**
@@ -9009,7 +9664,7 @@ export interface components {
              * Event Kind
              * @enum {string}
              */
-            event_kind: "annual" | "tax" | "certificate";
+            event_kind: "annual" | "tax" | "certificate" | "scheduled";
             /**
              * Event Revision Id
              * Format: uuid
@@ -9088,7 +9743,7 @@ export interface components {
              * Event Kind
              * @enum {string}
              */
-            event_kind: "annual" | "tax" | "certificate";
+            event_kind: "annual" | "tax" | "certificate" | "scheduled";
             /**
              * Id
              * Format: uuid
@@ -9459,7 +10114,7 @@ export interface components {
              * Entity Type
              * @enum {string}
              */
-            entity_type: "entities" | "ledgers" | "accounts" | "account_assets" | "categories" | "assets" | "financial_operations" | "stored_files" | "operation_file_links" | "ocr_jobs" | "ocr_drafts" | "ocr_confirmations" | "business_parties" | "business_documents" | "business_document_lines" | "ledger_periods" | "ledger_period_audits" | "ledger_period_receipts" | "business_projects" | "recurring_invoice_rules" | "recurring_invoice_instances" | "reminder_events" | "reminder_event_revisions" | "reminder_delivery_configs" | "reminder_delivery_revisions" | "business_confirmations" | "business_postings" | "business_payments" | "business_allocations" | "business_allocation_lines" | "business_allocation_returns" | "business_allocation_return_lines" | "business_refunds" | "business_refund_returns" | "business_credits" | "business_credit_lines" | "business_credit_revisions" | "business_credit_revision_members" | "business_refund_revisions" | "business_refund_revision_returns" | "business_return_revisions" | "business_return_revision_members" | "business_document_revisions" | "business_document_revision_lines" | "business_document_accruals" | "business_invoice_profiles" | "business_invoice_reservations" | "business_invoice_completions" | "interledger_settings" | "interledger_groups" | "manual_prices" | "reminder_email_deliveries" | "reminder_email_evidence" | "quote_observations" | "reminder_inbox_deliveries" | "platform_transfers";
+            entity_type: "entities" | "ledgers" | "accounts" | "account_assets" | "categories" | "assets" | "financial_operations" | "stored_files" | "operation_file_links" | "ocr_jobs" | "ocr_drafts" | "ocr_confirmations" | "business_parties" | "business_documents" | "business_document_lines" | "ledger_periods" | "ledger_period_audits" | "ledger_period_receipts" | "business_projects" | "recurring_invoice_rules" | "recurring_invoice_instances" | "reminder_events" | "reminder_event_revisions" | "reminder_delivery_configs" | "reminder_delivery_revisions" | "business_confirmations" | "business_postings" | "business_payments" | "business_allocations" | "business_allocation_lines" | "business_allocation_returns" | "business_allocation_return_lines" | "business_refunds" | "business_refund_returns" | "business_credits" | "business_credit_lines" | "business_credit_revisions" | "business_credit_revision_members" | "business_refund_revisions" | "business_refund_revision_returns" | "business_return_revisions" | "business_return_revision_members" | "business_document_revisions" | "business_document_revision_lines" | "business_document_accruals" | "business_invoice_profiles" | "business_invoice_reservations" | "business_invoice_completions" | "interledger_settings" | "interledger_groups" | "manual_prices" | "reminder_email_deliveries" | "reminder_email_evidence" | "quote_observations" | "reminder_inbox_deliveries" | "platform_transfers" | "websites" | "website_accounts" | "website_bindings" | "payment_tool_changes" | "expense_plans" | "expense_drafts" | "website_expense_records";
             /** Entity Version */
             entity_version: number;
             /** Ledger Id */
@@ -9648,6 +10303,26 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** UpcomingExpense */
+        UpcomingExpense: {
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "subscription" | "card_repayment" | "card_fee" | "card_expiry";
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Title */
+            title: string;
+        };
         /** UploadCompletion */
         UploadCompletion: {
             /** Byte Size */
@@ -9778,6 +10453,334 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** WebsiteAccountCreate */
+        WebsiteAccountCreate: {
+            /** Id */
+            id?: string | null;
+            /** Identifier */
+            identifier: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status?: "active" | "suspended" | "archived";
+            /**
+             * Website Id
+             * Format: uuid
+             */
+            website_id: string;
+        };
+        /** WebsiteAccountEdit */
+        WebsiteAccountEdit: {
+            /** Expected Version */
+            expected_version: number;
+            /** Identifier */
+            identifier: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status?: "active" | "suspended" | "archived";
+            /**
+             * Website Id
+             * Format: uuid
+             */
+            website_id: string;
+        };
+        /** WebsiteAccountView */
+        WebsiteAccountView: {
+            current_binding: components["schemas"]["WebsiteBindingView"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Identifier */
+            identifier: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status?: "active" | "suspended" | "archived";
+            /** Version */
+            version: number;
+            /**
+             * Website Id
+             * Format: uuid
+             */
+            website_id: string;
+        };
+        /** WebsiteBindingChange */
+        WebsiteBindingChange: {
+            /** Expected Version */
+            expected_version: number;
+            /** Payer Ledger Id */
+            payer_ledger_id?: string | null;
+            /** Payment Tool Id */
+            payment_tool_id?: string | null;
+        };
+        /** WebsiteBindingView */
+        WebsiteBindingView: {
+            /** Ends At */
+            ends_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Payer Ledger Id
+             * Format: uuid
+             */
+            payer_ledger_id: string;
+            /**
+             * Payment Tool Id
+             * Format: uuid
+             */
+            payment_tool_id: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Website Account Id
+             * Format: uuid
+             */
+            website_account_id: string;
+        };
+        /** WebsiteCreate */
+        WebsiteCreate: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived?: boolean;
+            /** Id */
+            id?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Url
+             * @default
+             */
+            url?: string;
+        };
+        /** WebsiteDeleted */
+        WebsiteDeleted: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** WebsiteEdit */
+        WebsiteEdit: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived?: boolean;
+            /** Expected Version */
+            expected_version: number;
+            /** Name */
+            name: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Url
+             * @default
+             */
+            url?: string;
+        };
+        /** WebsiteExpenseCreate */
+        WebsiteExpenseCreate: {
+            /**
+             * Beneficiary Ledger Id
+             * Format: uuid
+             */
+            beneficiary_ledger_id: string;
+            /** Booked Amount */
+            booked_amount: string;
+            /** Booked Asset Id */
+            booked_asset_id: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Expected Version */
+            expected_version?: number | null;
+            /**
+             * Fee Amount
+             * @default 0
+             */
+            fee_amount?: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Original Amount */
+            original_amount: string;
+            /** Original Asset Id */
+            original_asset_id: string;
+            /**
+             * Payer Ledger Id
+             * Format: uuid
+             */
+            payer_ledger_id: string;
+            /**
+             * Payment Tool Id
+             * Format: uuid
+             */
+            payment_tool_id: string;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /** Website Account Id */
+            website_account_id?: string | null;
+        };
+        /** WebsiteExpenseReceipt */
+        WebsiteExpenseReceipt: {
+            /** Advance Id */
+            advance_id: string | null;
+            /**
+             * Beneficiary Ledger Id
+             * Format: uuid
+             */
+            beneficiary_ledger_id: string;
+            /** Booked Amount */
+            booked_amount: string;
+            /** Booked Asset Id */
+            booked_asset_id: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Draft Id */
+            draft_id: string | null;
+            /** Expected Version */
+            expected_version?: number | null;
+            /** Fee Advance Id */
+            fee_advance_id: string | null;
+            /**
+             * Fee Amount
+             * @default 0
+             */
+            fee_amount?: string;
+            /** Fee Operation Id */
+            fee_operation_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /**
+             * Operation Id
+             * Format: uuid
+             */
+            operation_id: string;
+            /** Original Amount */
+            original_amount: string;
+            /** Original Asset Id */
+            original_asset_id: string;
+            /**
+             * Payer Ledger Id
+             * Format: uuid
+             */
+            payer_ledger_id: string;
+            /**
+             * Payment Tool Id
+             * Format: uuid
+             */
+            payment_tool_id: string;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /** Website Account Id */
+            website_account_id?: string | null;
+            /** Website Id */
+            website_id: string | null;
+        };
+        /** WebsiteView */
+        WebsiteView: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived?: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ledger Id
+             * Format: uuid
+             */
+            ledger_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Note
+             * @default
+             */
+            note?: string;
+            /**
+             * Url
+             * @default
+             */
+            url?: string;
+            /** Version */
+            version: number;
         };
     };
     responses: never;
@@ -12923,6 +13926,298 @@ export interface operations {
             };
         };
     };
+    get_expense_agenda_api_v1_ledgers__ledger_id__expense_agenda_get: {
+        parameters: {
+            query?: {
+                locale?: "en" | "zh";
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseAgenda"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_expense_drafts_api_v1_ledgers__ledger_id__expense_drafts_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "posted" | "not_charged") | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDraftView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_expense_draft_api_v1_ledgers__ledger_id__expense_drafts__draft_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteExpenseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteExpenseReceipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_not_charged_api_v1_ledgers__ledger_id__expense_drafts__draft_id__not_charged_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                draft_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpectedExpenseVersion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseDraftView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_expense_plans_api_v1_ledgers__ledger_id__expense_plans_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpensePlanView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_expense_plan_api_v1_ledgers__ledger_id__expense_plans_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpensePlanCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpensePlanView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_expense_plan_api_v1_ledgers__ledger_id__expense_plans__plan_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpensePlanEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpensePlanView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_expense_plan_state_api_v1_ledgers__ledger_id__expense_plans__plan_id__state_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpensePlanTransition"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpensePlanView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     expense_api_v1_ledgers__ledger_id__expenses_post: {
         parameters: {
             query?: never;
@@ -14162,6 +15457,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OperationSyncProjection"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_payment_tools_api_v1_ledgers__ledger_id__payment_tools_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentToolSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payment_tool_impact_api_v1_ledgers__ledger_id__payment_tools__payment_tool_id__impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ledger_id: string;
+                payment_tool_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentToolImpact"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_payment_tool_api_v1_ledgers__ledger_id__payment_tools__payment_tool_id__lifecycle_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                payment_tool_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentToolLifecycle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentToolImpact"];
                 };
             };
             /** @description Validation Error */
@@ -15525,6 +16924,444 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UploadCompletion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_website_accounts_api_v1_ledgers__ledger_id__website_accounts_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteAccountView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_website_account_api_v1_ledgers__ledger_id__website_accounts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteAccountCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteAccountView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                website_account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteAccountEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteAccountView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__delete: {
+        parameters: {
+            query: {
+                expected_version: number;
+            };
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                website_account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteDeleted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    website_binding_history_api_v1_ledgers__ledger_id__website_accounts__website_account_id__bindings_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+                website_account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteBindingView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    bind_website_account_api_v1_ledgers__ledger_id__website_accounts__website_account_id__bindings_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                website_account_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteBindingChange"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteAccountView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    website_expense_history_api_v1_ledgers__ledger_id__website_expenses_get: {
+        parameters: {
+            query?: {
+                website_id?: string | null;
+                website_account_id?: string | null;
+                payment_tool_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteExpenseReceipt"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_website_expense_api_v1_ledgers__ledger_id__website_expenses_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteExpenseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteExpenseReceipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_websites_api_v1_ledgers__ledger_id__websites_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_website_api_v1_ledgers__ledger_id__websites_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_website_api_v1_ledgers__ledger_id__websites__website_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                website_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebsiteEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_website_api_v1_ledgers__ledger_id__websites__website_id__delete: {
+        parameters: {
+            query: {
+                expected_version: number;
+            };
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                ledger_id: string;
+                website_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebsiteDeleted"];
                 };
             };
             /** @description Validation Error */

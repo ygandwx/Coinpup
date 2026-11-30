@@ -1099,6 +1099,37 @@ def verify_sealed_journal(engine, journal_id, component_no=None):
             transaction.rollback()
 
 
+def create_website_fixture(engine, owner_id, structure, marker):
+    """Use the normal encrypted directory and keep the subscriber's live binding."""
+    from coinpup_api.websites.schemas import (
+        WebsiteAccountCreate,
+        WebsiteBindingChange,
+        WebsiteCreate,
+    )
+    from coinpup_api.websites.service import WebsiteService
+
+    service = WebsiteService(engine)
+    ledger = structure["company"].ledger.id
+    site = service.save_website(owner_id, ledger, WebsiteCreate(name="Fictional hosting"))
+    account = service.save_account(
+        owner_id,
+        ledger,
+        WebsiteAccountCreate(
+            website_id=site.id, identifier=marker + "@example.invalid", note=marker
+        ),
+    )
+    return service.bind(
+        owner_id,
+        ledger,
+        account.id,
+        WebsiteBindingChange(
+            expected_version=account.version,
+            payer_ledger_id=ledger,
+            payment_tool_id=structure["card_account"].id,
+        ),
+    )
+
+
 def check_backup_restore():
     require_posix()
     if os.environ.get("COINPUP_RUN_BACKUP_TESTS") != "1":
@@ -1153,6 +1184,7 @@ def check_backup_restore():
         structure = create_structure_fixture(source_engine, administrator_id, card_number)
         platform = create_platform_fixture(source_engine, administrator_id, structure, marker)
         financial = create_financial_fixture(source_engine, administrator_id, structure)
+        website = create_website_fixture(source_engine, administrator_id, structure, marker)
         expected_structure = structure_state(source_engine, administrator_id)
         expected_changes = change_state(source_engine, administrator_id)
         expected_sequence = change_sequence_state(source)
@@ -1171,6 +1203,9 @@ def check_backup_restore():
             "opening_positions",
             "command_receipts",
             "platform_transfers",
+            "websites",
+            "website_accounts",
+            "website_bindings",
             "change_log",
         }
         if any(not before.get(table) for table in required_tables):
@@ -1192,9 +1227,14 @@ def check_backup_restore():
         if before != snapshot(source) or before != snapshot(target):
             raise ArchiveError("Source/restore application rows or migration revision differ.")
         from coinpup_api.ledger.service import LedgerService
+        from coinpup_api.websites.service import WebsiteService
 
         card_account = structure["card_account"]
         for engine in (source_engine, target_engine):
+            if WebsiteService(engine).accounts(administrator_id, website.ledger_id) != [website]:
+                raise ArchiveError(
+                    "The private website profile or payment binding failed recovery."
+                )
             if AuthService(settings, engine).get_session(token).id != administrator_id:
                 raise ArchiveError("Restored or original session is not usable.")
             stored_card = LedgerService(engine).read_card_number(

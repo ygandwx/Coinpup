@@ -209,6 +209,7 @@ export function AccountForm({
     const prefix = useId();
     const [id] = useState(() => crypto.randomUUID());
     const [expectedVersion] = useState(account?.version);
+    const [initialNoticeLocale] = useState<Locale>(account ? "zh" : locale);
     const [originalAssetIds] = useState(() => [...(account?.asset_ids ?? [])]);
     const [name, setName] = useState(account?.name ?? "");
     const [kind, setKind] = useState(account?.kind ?? "bank");
@@ -437,6 +438,8 @@ export function AccountForm({
         let details: Record<string, string>;
         try {
             details = compileDetails(rows, ACCOUNT_DETAIL_KEYS);
+            if (card && !account && !details.card_reminder_locale)
+                details.card_reminder_locale = initialNoticeLocale;
             // Some keys were user-defined before the typed fields existed.
             for (const [key, value] of Object.entries(account?.details ?? {})) {
                 if (value === "" && values.get(key) === value && !Object.hasOwn(details, key))
@@ -516,6 +519,35 @@ export function AccountForm({
     const effectiveNetwork = values.get("wallet_network") ?? "";
     function renderControl(key: AccountDetailKey, value: string) {
         const update = (next: string) => setField(key, next);
+        if (key === "card_reminder_locale")
+            return (
+                <select
+                    id={`${prefix}-${key}`}
+                    value={value || initialNoticeLocale}
+                    disabled={busy}
+                    onChange={(e) => update(e.target.value)}
+                >
+                    <option value="zh">中文</option>
+                    <option value="en">English</option>
+                </select>
+            );
+        if (key === "annual_fee_asset_id" || key === "credit_limit_asset_id") {
+            const ids = assets
+                .filter((a) => a.enabled || a.asset_id === value)
+                .map((a) => a.asset_id);
+            return (
+                <select
+                    id={`${prefix}-${key}`}
+                    value={value}
+                    onChange={(e) => update(e.target.value)}
+                >
+                    <option value="">{t.emptyChoice}</option>
+                    {ids.map((id) => (
+                        <option key={id}>{id}</option>
+                    ))}
+                </select>
+            );
+        }
         if (key === "bank_region")
             return selectField(key, BANK_REGIONS, bankRegion, update, !!institution);
         if (key === "wallet_storage") return selectField(key, WALLET_STORAGE, value, update);
@@ -545,11 +577,17 @@ export function AccountForm({
                 id={`${prefix}-${key}`}
                 value={value}
                 disabled={busy || (key === "issuer_name" && !!institution)}
-                type={key === "email" ? "email" : "text"}
+                type={
+                    key === "email" || key === "card_reminder_email"
+                        ? "email"
+                        : key === "annual_fee_date"
+                          ? "date"
+                          : "text"
+                }
                 inputMode={
                     numeric.includes(key)
                         ? "numeric"
-                        : key === "credit_limit"
+                        : key === "credit_limit" || key === "annual_fee_amount"
                           ? "decimal"
                           : undefined
                 }

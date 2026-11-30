@@ -40,10 +40,13 @@ from coinpup_api.private_fields import PrivateFieldError, verify_database_key
 from coinpup_api.reminders.router import create_reminder_router
 from coinpup_api.reporting.router import create_reporting_router
 from coinpup_api.settlement.router import create_interledger_router
+from coinpup_api.spending.router import create_spending_router
+from coinpup_api.subscriptions.router import create_expense_plan_router
 from coinpup_api.sync.ack_router import create_ack_router
 from coinpup_api.sync.device_router import create_device_router
 from coinpup_api.sync.financial_sync_router import create_financial_sync_router
 from coinpup_api.sync.router import create_sync_router
+from coinpup_api.websites.router import create_website_router
 
 logger = logging.getLogger("coinpup")
 
@@ -119,6 +122,11 @@ def create_app(
         account_write = getattr(request.scope.get("route"), "name", None) in {
             "create_account",
             "update_account",
+            "create_website",
+            "edit_website",
+            "create_website_account",
+            "edit_website_account",
+            "change_payment_tool",
         }
         details = []
         for item in error.errors():
@@ -162,6 +170,9 @@ def create_app(
     app.include_router(create_posting_router(settings, getattr(probe, "engine", None)))
     app.include_router(create_period_router(settings, getattr(probe, "engine", None)))
     app.include_router(create_control_router(settings, getattr(probe, "engine", None)))
+    app.include_router(create_spending_router(settings, getattr(probe, "engine", None)))
+    app.include_router(create_expense_plan_router(settings, getattr(probe, "engine", None)))
+    app.include_router(create_website_router(settings, getattr(probe, "engine", None)))
     app.include_router(create_interledger_router(settings, getattr(probe, "engine", None)))
     app.include_router(create_platform_transfer_router(settings, getattr(probe, "engine", None)))
     app.include_router(create_document_router(settings, getattr(probe, "engine", None)))

@@ -15,9 +15,14 @@ from coinpup_api.ledger.posting_schemas import (
 )
 from coinpup_api.ledger.posting_storage import PostingLine, prepare_journal_lines
 from coinpup_api.ledger.service import LedgerError
+from coinpup_api.websites.tool_state import require_active_tool
 
 
 class ClassifiedCommands:
+    def _check_expense_tool(self, session, ledger_id, payload):
+        for tool in {payload.account_id, *(fee.account_id for fee in payload.fees)}:
+            require_active_tool(session, ledger_id, tool, payload.transaction_date)
+
     def post_opening(
         self,
         owner_id,
@@ -65,6 +70,8 @@ class ClassifiedCommands:
         ):
             if replay is not None:
                 return replay
+            if kind == "expense":
+                self._check_expense_tool(session, ledger_id, payload)
             fees = getattr(payload, "fees", [])
             catalog = self._catalog(session, [payload.asset_id], fees)
             definition = catalog[payload.asset_id]

@@ -6,6 +6,7 @@ import { listInbox, markInboxRead } from "./reminder-inbox-api";
 import type { InboxDelivery } from "./reminder-inbox-api";
 
 const kindLabels = {
+    scheduled: ["支出与卡片", "Expenses and cards"],
     annual: ["年审／年度报告", "Annual filing"],
     certificate: ["证件到期", "Certificate expiry"],
     tax: ["税务申报", "Tax filing"],
@@ -191,12 +192,14 @@ export function ReminderInbox({
                                         )}
                                     </p>
                                 )}
-                                <button
-                                    disabled={Boolean(pending)}
-                                    onClick={() => openEvent(row.event_id)}
-                                >
-                                    {t("查看对应事项", "View source event")}
-                                </button>
+                                {row.event_kind !== "scheduled" && (
+                                    <button
+                                        disabled={Boolean(pending)}
+                                        onClick={() => openEvent(row.event_id)}
+                                    >
+                                        {t("查看对应事项", "View source event")}
+                                    </button>
+                                )}
                             </li>
                         ))}
                     </ol>

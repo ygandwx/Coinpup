@@ -35,6 +35,13 @@ def test_return_header_matches_frozen_ddl_and_fits_existing_change_log_type():
         "quote_observations",
         "reminder_inbox_deliveries",
         "platform_transfers",
+        "websites",
+        "website_accounts",
+        "website_bindings",
+        "payment_tool_changes",
+        "expense_plans",
+        "expense_drafts",
+        "website_expense_records",
     }
     assert " ".join(str(CreateTable(table).compile(dialect=dialect())).split()) in " ".join(
         current["_SCHEMA_SQL"].split()
